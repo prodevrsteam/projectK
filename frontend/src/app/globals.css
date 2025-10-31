@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Animated background helpers for pages (soft blobs + grid) */
+.bg-animated {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-animated::before,
+.bg-animated::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(40% 40% at 30% 30%, rgba(59,130,246,0.12), transparent 60%),
+              radial-gradient(35% 35% at 70% 20%, rgba(99,102,241,0.12), transparent 60%),
+              radial-gradient(30% 30% at 60% 80%, rgba(14,165,233,0.12), transparent 60%);
+  animation: floatBlobs 22s ease-in-out infinite;
+  z-index: 0;
+}
+
+.bg-animated::after {
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2));
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.35), transparent 65%);
+  animation: floatBlobsReverse 28s ease-in-out infinite;
+}
+
+@keyframes floatBlobs {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(0,-2%,0) scale(1.03); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+
+@keyframes floatBlobsReverse {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(0,2%,0) scale(1.02); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+
+/* subtle grid overlay */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(0,0,0,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.035) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px;
+  mask-image: radial-gradient(ellipse at 50% 20%, rgba(0,0,0,0.45), transparent 70%);
+  pointer-events: none;
+}
+
+/* card hover lift */
+.hover-lift {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+}
+
